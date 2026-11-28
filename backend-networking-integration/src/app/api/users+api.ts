@@ -2,7 +2,16 @@ import { db } from "@/lib/db";
 
 export async function GET() {
   try {
-  } catch (error) {}
+    const reuslt = await db.execute({
+      sql: "SELECT * FROM user_data",
+    });
+    return Response.json(reuslt.rows);
+  } catch (error) {
+    return Response.json({
+      error: "Failed to fetch result",
+      status: 500,
+    });
+  }
 }
 
 export async function POST(request: Request) {
