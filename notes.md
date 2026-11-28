@@ -1,3 +1,21 @@
+# command:
+
+npx create-expo-app@latest my-app --template default - for default setting
+npx create-expo-app@latest your-app-name -t blank-typescript :- to create react native app with blank template
+npm install @react-navigation/native
+npx expo install react-native-screens react-native-safe-area-context
+npm install @react-navigation/elements
+npm install @react-navigation/native-stack - for stack navigation
+npm install @react-navigation/stack
+npx expo install react-native-gesture-handler @react-native-masked-view/masked-view - animation
+npm install @react-navigation/bottom-tabs - bottom tab
+npx expo install @expo/vector-icons - for icons
+npx expo install @react-navigation/material-top-tabs - for top tab
+npm install @react-navigation/drawer - drawer navigation
+npx expo install react-native-gesture-handler react-native-reanimated react-native-worklets - include with drawer
+npm run reset-project - to reset project
+npm add @libsql/client - for db
+
 # dependencies
 
 -> it's necesarry for run the application
@@ -465,22 +483,6 @@ label: { fontSize: 16 },
 
 ## react native navigation
 
-# command:
-
-npx create-expo-app@latest your-app-name -t blank-typescript :- to create react native app
-npm install @react-navigation/native
-npx expo install react-native-screens react-native-safe-area-context
-npm install @react-navigation/elements
-npm install @react-navigation/native-stack - for stack navigation
-npm install @react-navigation/stack
-npx expo install react-native-gesture-handler @react-native-masked-view/masked-view - animation
-npm install @react-navigation/bottom-tabs - bottom tab
-npx expo install @expo/vector-icons - for icons
-npx expo install @react-navigation/material-top-tabs - for top tab
-npm install @react-navigation/drawer - drawer navigation
-npx expo install react-native-gesture-handler react-native-reanimated react-native-worklets - include with drawer
-npm run reset-project - to reset project
-
 -> moving from one screen to another screen without using props then we use react navigation / navigation library
 -> expo router is built top of react navigation
 
@@ -650,3 +652,46 @@ There are three types of tab
 -> state: all available tabs, current tabs
 -> desc: screens options
 -> nav: move between screens/tabs
+
+## Networking & backend integration
+
+-> react native basically uses for ui and if you want to integratee backend then we use springboot node js something else but when we use expo it gives backend routes and ui + routing
+
+Edge network: nearest server
+
+# What is an API
+
+-> Application programming interface
+-> REST(Representational State Transfer) API: one client send request to a server checks the data is availabe a db if available then send back response to server and server to clinet that is called req-res model. Rest Api uses if you want to work with http
+
+    HTTP methods:
+    -> GET
+    -> POST - create resource
+    -> PUT - update all
+    -> PATCH - update partial data
+    -> DELETE - delete data
+
+# Expo API routes
+
+-> file naming convention: file-name+api.ts ex: hello+api.ts
+-> In app.json change web output to server if it's static. It separate the api and ui
+-> all expo api routes work on serverless arc.(edge(deno runtime))
+
+# some serverless database names
+
+-> turso(SQLlite based database)
+-> Neon
+-> Planetscale
+-> supabase
+
+Avoid traditonal MySQL/Postgres with long-lived connection pools API routes can be serverless and connections won't persist between requests. Use HTTP-native or serverless-friendly drives.
+
+instll the @libsql/client then create .env file and write turso database name and token then create a lib folder and inside that create db.ts and write the below code
+import { createClient } from "@libsql/client";
+
+export const db = createClient({
+url: process.env.TURSO_DATABASE_URL!,
+authToken: process.env.TURSO_AUTH_TOKEN,
+});
+
+for Dynamic api route/endpoint: [id]+api.ts
