@@ -16,6 +16,11 @@ npx expo install react-native-gesture-handler react-native-reanimated react-nati
 npm run reset-project - to reset project
 npm add @libsql/client - for db
 
+backend:
+npm init --y: to initialize proeject basic node.js
+npm i express
+npm i cors
+
 # dependencies
 
 -> it's necesarry for run the application
