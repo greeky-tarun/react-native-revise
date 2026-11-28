@@ -29,7 +29,10 @@ export async function POST(request: Request) {
     });
     return Response.json(
       {
-        id: result.lastInsertRowid,
+        id:
+          result.lastInsertRowid !== undefined
+            ? Number(result.lastInsertRowid)
+            : null,
         name,
         email,
       },
