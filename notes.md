@@ -700,3 +700,7 @@ authToken: process.env.TURSO_AUTH_TOKEN,
 });
 
 for Dynamic api route/endpoint: [id]+api.ts
+
+# for backend localhost
+
+if you run a backend from your localhost then it not gonna work with physical device beacuse both have diff local host to make it work we use ip address of physical device
