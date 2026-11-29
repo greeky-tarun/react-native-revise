@@ -14,12 +14,15 @@ npx expo install @react-navigation/material-top-tabs - for top tab
 npm install @react-navigation/drawer - drawer navigation
 npx expo install react-native-gesture-handler react-native-reanimated react-native-worklets - include with drawer
 npm run reset-project - to reset project
-npm add @libsql/client - for db
+npx expo install expo-sensors - for sensors
 
 backend:
 npm init --y: to initialize proeject basic node.js
 npm i express
 npm i cors
+
+db:
+npm add @libsql/client - for db
 
 # dependencies
 
@@ -704,3 +707,44 @@ for Dynamic api route/endpoint: [id]+api.ts
 # for backend localhost
 
 if you run a backend from your localhost then it not gonna work with physical device beacuse both have diff local host to make it work we use ip address of physical device
+
+## Expo Sensors
+
+# What is a Sensor?
+
+-> A sensor is a hardware component inside a deivce that detects and measures physical properties from the real world.
+use Case:
+
+1. movement
+2. Rotation
+3. light
+4. pressure
+5. steps
+6. device orientation
+7. magnetic fields
+
+# Without sensor
+
+1. Touch
+2. keyboard input
+3. network
+
+# What is Expo Sensor?
+
+expo-sensors provide various APIs for accessing device sensors to measure motion, orientation, pressure, magnetic fields, ambient light, and step count.
+
+# What is an Accelerometer?
+
+-> An accelerometer measures accelaration accurirring along three dimensions.
+
+-> Acceleration: Change in velocity over time.
+
+1.  starting walk
+2.  stopping suddenly
+3.  shaking a phone
+4.  tilting a phone
+5.  dropping a phone
+
+x Axis -> Horizontal movement
+y Axis -> Vertical movement
+z Axis -> represent depth movement
